@@ -1,0 +1,11 @@
+{
+  "name": "crimson-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live prelaunch visits dashboard for The Crimson, read from Google Sheets.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "google-auth-library": "^9.15.0"
+  }
+}

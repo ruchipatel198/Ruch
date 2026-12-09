@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crimson · Visit pipeline · IMBUILTKON</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="cx">
+  <header class="mast" id="top">
+    <div class="brand">
+      <!-- To use the logo image instead, replace the span below with: <img src="/logo.svg" alt="IMBUILTKON" class="logo"> -->
+      <span class="wordmark">IMBUILTKON</span>
+      <span class="eyebrow">The Crimson · Prelaunch site visits</span>
+    </div>
+    <h1>Visit pipeline</h1>
+    <p class="lede"><b data-kpi="visits">—</b> visits <span id="period-words">logged so far</span>. <b data-kpi="booked">—</b> have booked and <b data-kpi="warm">—</b> are warm, while <b class="hot" data-kpi="overdue">—</b> open leads are past their follow-up date and <b data-kpi="nostatus">—</b> visits were never given a status.</p>
+    <div class="ctrl" id="filters">
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-period="all" aria-pressed="true">All time</button>
+        <button type="button" data-period="month" aria-pressed="false">This month</button>
+        <button type="button" data-period="lastmonth" aria-pressed="false">Last month</button>
+        <button type="button" data-period="30" aria-pressed="false">30 days</button>
+        <button type="button" data-period="7" aria-pressed="false">7 days</button>
+      </div>
+      <select class="sel" id="f-manager" aria-label="Closing manager"><option value="">All managers</option></select>
+      <select class="sel" id="f-source" aria-label="Source"><option value="">All sources</option></select>
+      <button class="link" id="f-reset" type="button">Clear filters</button>
+      <button class="link" id="f-refresh" type="button">Reload</button>
+      <span class="stamp" id="stamp" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <p class="banner" id="banner" hidden></p>
+
+  <div class="figs" id="figures">
+    <div class="fig"><div class="n" data-kpi="visits">—</div><div class="l">Site visits</div></div>
+    <div class="fig"><div class="n" data-kpi="fresh">—</div><div class="l">Fresh visits, <span data-kpi="revisits">—</span> revisits</div></div>
+    <div class="fig"><div class="n" data-kpi="booked">—</div><div class="l">Booked</div></div>
+    <div class="fig"><div class="n" data-kpi="bookedPct">—</div><div class="l">Fresh visits that booked</div></div>
+    <div class="fig hot"><div class="n" data-kpi="overdue">—</div><div class="l">Follow-ups overdue, <span data-kpi="dueWeek">—</span> due this week</div></div>
+  </div>
+
+  <section id="pipeline">
+    <div class="hd"><h2>Where every visit stands</h2><span class="note">Current status in the sheet</span></div>
+    <div class="stack" id="stack"></div>
+    <div class="keys">
+      <div class="key" style="--k:var(--cx-accent)"><div class="n" data-status="Booked" data-f="n">—</div><div class="l">Booked · <span data-status="Booked" data-f="share">—</span></div></div>
+      <div class="key" style="--k:var(--cx-a2)"><div class="n" data-status="Warm" data-f="n">—</div><div class="l">Warm · <span data-status="Warm" data-f="share">—</span></div></div>
+      <div class="key" style="--k:var(--cx-a3)"><div class="n" data-status="Cold" data-f="n">—</div><div class="l">Cold · <span data-status="Cold" data-f="share">—</span></div></div>
+      <div class="key" style="--k:var(--cx-lost)"><div class="n" data-status="Lost" data-f="n">—</div><div class="l">Lost · <span data-status="Lost" data-f="share">—</span></div></div>
+      <div class="key" style="--k:var(--cx-none)"><div class="n" data-status="No status" data-f="n">—</div><div class="l">No status · <span data-status="No status" data-f="share">—</span></div></div>
+    </div>
+  </section>
+
+  <section id="weekly">
+    <div class="hd"><h2>Visits by week</h2>
+      <div class="legend"><span><i style="background:var(--cx-accent)"></i>Fresh</span><span><i style="background:var(--cx-a3)"></i>Revisit</span><span><i class="ln"></i>4-week average</span></div>
+    </div>
+    <div class="chart" id="weekly-chart"></div>
+  </section>
+
+  <section id="managers">
+    <div class="hd"><h2>Closing managers</h2><span class="note">Booked % is bookings over fresh visits · managers with fewer than 5 visits are grouped</span></div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Manager</th><th>Visits</th><th>Status mix</th><th>Booked</th><th>Booked %</th><th>Warm</th><th>Lost</th><th>No status</th><th>Overdue</th></tr></thead>
+        <tbody id="mgr-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="hd"><h2>Top channel partners</h2><span class="note">CP-sourced visits</span></div>
+      <ol class="rank" data-rank="by_cp"></ol>
+    </section>
+    <section>
+      <div class="hd"><h2>Why leads were lost</h2><span class="note">A visit can give more than one reason</span></div>
+      <ol class="rank" data-rank="lost_reasons" data-empty="No lost leads for these filters."></ol>
+    </section>
+  </div>
+
+  <div class="three">
+    <section><div class="hd"><h2>Lead source</h2></div><ol class="rank" data-rank="by_source"></ol></section>
+    <section><div class="hd"><h2>Sourcing managers</h2></div><ol class="rank" data-rank="by_sourcing"></ol></section>
+    <section><div class="hd"><h2>IBM / OBM</h2></div><ol class="rank" data-rank="by_type"></ol></section>
+    <section><div class="hd"><h2>Configuration</h2></div><ol class="rank" data-rank="by_config"></ol></section>
+    <section><div class="hd"><h2>Budget</h2></div><ol class="rank" data-rank="by_budget"></ol></section>
+  </div>
+
+  <details id="notes">
+    <summary>How these numbers are counted</summary>
+    <ul>
+      <li>Every row of the “Form responses 1” tab with a visit date or visit type is one visit, so a client who returns is counted once per visit.</li>
+      <li>Periods follow the visit date (column B), not when the form was submitted.</li>
+      <li>Status, reasons and follow-up dates are whatever the sheet holds right now. Overdue means a warm or cold lead whose next-action date has passed.</li>
+      <li>Firm names that differ only in spacing or capitals are counted together, and “3,4”, “3 &amp; 4 BHK” and similar are counted as “3 or 4 BHK”. Small categories are folded into “Other”.</li>
+      <li>The data refreshes from the sheet every 2 minutes while this page is open. Client names, phone numbers and remarks are never read.</li>
+    </ul>
+  </details>
+</main>
+<script src="/vendor/d3.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
